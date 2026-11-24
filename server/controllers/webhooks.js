@@ -1,3 +1,4 @@
+
 import { Webhook } from 'svix'
 import User from '../models/UserSchema.module.js'
 
@@ -6,58 +7,53 @@ export const clerkWebhooks = async (req, res) => {
         const whook = new Webhook(
             process.env.CLERK_WEBHOOK_SECRET
         )
-        console.log('Webhook body type:', typeof req.body);
-        console.log('Is Buffer:', Buffer.isBuffer(req.body));
 
         const payload = req.body.toString('utf8')
-        console.log('Payload received:', payload.length);
 
         // Verify signature
-        whook.verify(payload, {
+        await whook.verify(payload, {
             'svix-id': req.headers['svix-id'],
             'svix-timestamp': req.headers['svix-timestamp'],
             'svix-signature': req.headers['svix-signature']
         })
 
-        console.log('WEBHOOK VERSION: 2026-11-24-01');
-
-        // Parse payload AFTER verification
         const evt = JSON.parse(payload)
-
-        console.log('Parsed event:', evt);
-        console.log('Event type:', evt.type);
 
         const { data, type } = evt
 
         console.log('Clerk Event Type:', type)
 
         switch (type) {
+
             case 'user.created': {
+
+                const email = data.email_addresses[0]?.email_address || `${data.id}@noemail.clerk`;
+
                 const userData = {
                     _id: data.id,
-                    email: email || `${data.id}@noemail.clerk`,
-                    name: fullName || data.username || email.split('@')[0] || 'User',
-                    image: data.image_url || '',
+                    email: email,
+                    name: `${data.first_name || ''} ${data.last_name || ''}`.trim() || 'User',
+                    image: data.image_url || 'https://placehold.co/100x100',
                     resume: ''
-                };
+                }
 
                 await User.create(userData)
+
+                console.log('USER CREATED SUCCESSFULLY')
                 break
             }
 
             case 'user.updated': {
-                const userData = {
-                    email: data.email_addresses[0]?.email_address,
-                    name: `${data.first_name || ''} ${data.last_name || ''}`.trim(),
-                    image: data.image_url
-                }
 
-                await User.findByIdAndUpdate(data.id, userData)
+                console.log('USER UPDATED EVENT')
                 break
             }
 
             case 'user.deleted': {
+
                 await User.findByIdAndDelete(data.id)
+
+                console.log('USER DELETED SUCCESSFULLY')
                 break
             }
         }
@@ -68,6 +64,7 @@ export const clerkWebhooks = async (req, res) => {
         })
 
     } catch (error) {
+
         console.error('Clerk Webhook Error:', error)
 
         return res.status(500).json({
