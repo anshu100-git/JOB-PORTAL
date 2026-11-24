@@ -16,6 +16,9 @@ const app = express()
 // Connect to database
 await connectDB()
 
+//Middlewares
+app.use(cors())
+
 // Webhook route FIRST
 app.post(
     '/webhooks',
@@ -23,8 +26,8 @@ app.post(
     clerkWebhooks
 )
 
-//Middlewares
-app.use(cors())
+// JSON Middlewares
+
 app.use(express.json())
 
 //Routes

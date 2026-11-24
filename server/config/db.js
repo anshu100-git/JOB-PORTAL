@@ -1,3 +1,4 @@
+
 import mongoose from 'mongoose'
 import 'dotenv/config'
 
@@ -11,9 +12,7 @@ const connectDB = async () => {
             throw new Error('MONGODB_URL is missing')
         }
 
-        await mongoose.connect(
-            `${process.env.MONGODB_URL}/job-portal`
-        )
+        await mongoose.connect(process.env.MONGODB_URL)
 
         console.log('Database Connected Successfully')
 
