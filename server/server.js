@@ -39,7 +39,7 @@ app.get('/test-api-error', (req, res, next) => {
 
 
 app.get('/test-sentry', (req, res) => {
-    throw new ApiError('Testing Sentry integration');
+    throw new ApiError(500, 'Testing Sentry integration');
 });
 
 // Sentry error handler

@@ -7,7 +7,7 @@ export const clerkWebhooks = async (req, res) => {
             process.env.CLERK_WEBHOOK_SECRET
         )
         console.log('Webhook body type:', typeof req.body);
-console.log('Is Buffer:', Buffer.isBuffer(req.body));
+        console.log('Is Buffer:', Buffer.isBuffer(req.body));
 
         const payload = req.body.toString('utf8')
         console.log('Payload received:', payload.length);
@@ -25,7 +25,7 @@ console.log('Is Buffer:', Buffer.isBuffer(req.body));
         const evt = JSON.parse(payload)
 
         console.log('Parsed event:', evt);
-console.log('Event type:', evt.type);
+        console.log('Event type:', evt.type);
 
         const { data, type } = evt
 
@@ -35,11 +35,11 @@ console.log('Event type:', evt.type);
             case 'user.created': {
                 const userData = {
                     _id: data.id,
-                    email: data.email_addresses[0]?.email_address,
-                    name: `${data.first_name || ''} ${data.last_name || ''}`.trim(),
-                    image: data.image_url,
+                    email: email || `${data.id}@noemail.clerk`,
+                    name: fullName || data.username || email.split('@')[0] || 'User',
+                    image: data.image_url || '',
                     resume: ''
-                }
+                };
 
                 await User.create(userData)
                 break
