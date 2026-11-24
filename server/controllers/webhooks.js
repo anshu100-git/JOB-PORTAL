@@ -10,17 +10,20 @@ export const clerkWebhooks = async (req, res) => {
             process.env.CLERK_WEBHOOK_SECRET
         );
 
-        // Verify webhook signature
-        const evt = whook.verify(
-            req.body.toString('utf8'),
-            {
-                'svix-id': req.headers['svix-id'],
-                'svix-timestamp': req.headers['svix-timestamp'],
-                'svix-signature': req.headers['svix-signature']
-            }
-        );
+        // Convert raw Buffer into string
+        const payload = req.body.toString('utf8');
 
-        // Get data from verified event
+        // Verify webhook signature
+        whook.verify(payload, {
+            'svix-id': req.headers['svix-id'],
+            'svix-timestamp': req.headers['svix-timestamp'],
+            'svix-signature': req.headers['svix-signature']
+        });
+
+        // Convert verified JSON payload into JavaScript object
+        const evt = JSON.parse(payload);
+
+        // Extract event data and type
         const { data, type } = evt;
 
         // Handle different events
