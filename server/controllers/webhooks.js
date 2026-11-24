@@ -37,12 +37,10 @@ export const clerkWebhooks = async (req, res) => {
                     resume: ''
                 }
 
-                // await User.create(userData)
-                const user = await User.create(userData);
+                await User.create(userData)
+                
 
-                console.log('USER CREATED:', user);
-                console.log('DATABASE NAME:', User.db.name);
-                console.log('COLLECTION NAME:', User.collection.name);
+                
 
                 console.log('USER CREATED SUCCESSFULLY')
                 break
