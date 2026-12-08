@@ -1,6 +1,7 @@
 import multer from 'multer'
 import path from 'node:path'
 import ApiError from '../utils/ApiError.js'
+import os from 'node:os'
 
 const ALLOWED_IMAGE_MIMES = new Set([
     'image/jpeg',
@@ -30,7 +31,7 @@ const fileFilter = (req, file, cb) => {
 }
 
 const upload = multer({
-    dest: 'uploads/',
+    dest: os.tmpdir(),
     limits: {
         fileSize: 5 * 1024 * 1024 // 5 MB
     },
