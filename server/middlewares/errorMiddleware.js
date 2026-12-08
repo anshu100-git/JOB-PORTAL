@@ -1,6 +1,10 @@
 
 const errorMiddleware = (err, req, res, next) => {
-    const statusCode = Number.isInteger(err.statusCode) ? err.statusCode : 500;
+    const statusCode = Number.isInteger(err.statusCode)
+        ? err.statusCode
+        : err.name === 'MulterError'
+            ? 400
+            : 500;
 
     res.status(statusCode).json({
         success: false,

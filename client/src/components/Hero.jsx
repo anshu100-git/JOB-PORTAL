@@ -33,7 +33,7 @@ const Hero = () => {
                     </h2>
 
                     <p className='mb-8 max-w-xl mx-auto text-sm font-light px-5'>
-                        Your Next Big Carrer Move Start Right Here - Explore the best job Opportunities and Take the First Step Toward Your Future!
+                        Your Next Big Career Move Starts Right Here - Explore the Best Job Opportunities and Take the First Step Toward Your Future!
                     </p>
                 </div>
 
@@ -70,11 +70,11 @@ const Hero = () => {
                 </div>
             </div>
 
-            <div className='border border-gray-300 shadow:md mx-1 sm:mx-2 mt-2 p-4 sm:p-6 rounded-md flex justify-center'>
+            <div className='border border-gray-300 shadow-md mx-1 sm:mx-2 mt-2 p-4 sm:p-6 rounded-md flex justify-center'>
 
                 <div className='flex items-center justify-center gap-5 sm:gap-10 flex-wrap'>
 
-                    <p className='font medium'>Trusted by</p>
+                    <p className='font-medium'>Trusted by</p>
 
                     <img className='h-5 sm:h-6' src={assets.microsoft_logo} alt="" />
                     <img className='h-5 sm:h-6' src={assets.accenture_logo} alt="" />

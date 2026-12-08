@@ -96,7 +96,7 @@ const Joblisting = () => {
         {/* Category Filter */}
 
         <div className={showFilter ? "" : "max-lg:hidden"}>
-          <h4 className='font-medium text-lg py-4'>Searched by Catorgories</h4>
+          <h4 className='font-medium text-lg py-4'>Search by Categories</h4>
 
           <ul className='space-y-4 text-gray-600'>
             {
@@ -116,7 +116,7 @@ const Joblisting = () => {
 
         {/* Location Filter*/}
         <div className={showFilter ? "" : "max-lg:hidden"}>
-          <h4 className='font-medium text-lg py-4 pt-14'>Searched by Locations</h4>
+          <h4 className='font-medium text-lg py-4 pt-14'>Search by Locations</h4>
 
           <ul className='space-y-4 text-gray-600'>
             {
@@ -144,13 +144,13 @@ const Joblisting = () => {
         </h3>
 
         <p className='mb-6 sm:mb-8 text-sm sm:text-base'>
-          Get you desier job from your companies
+          Get your desired job from top companies
         </p>
 
         <div className='grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4'>
 
           {filteredJobs.slice((currentPage - 1) * 6, currentPage * 6).map((job, index) => (
-            <JobCard key={index} job={job} />
+            <JobCard key={job._id || index} job={job} />
           ))}
 
         </div>
